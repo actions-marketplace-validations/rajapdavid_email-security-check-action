@@ -1,0 +1,35 @@
+name: "Email Security Check (SPF, DKIM, DMARC, MTA-STS)"
+description: "Grade your domains A-F for SPF, DKIM, DMARC, MTA-STS, TLS-RPT, DNSSEC and CAA. Fail the build when email security drops."
+author: "EMETZOR (SignalOne)"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  domains:
+    description: "Domains to check, separated by new lines, commas or spaces (max 20 per run on the free API)."
+    required: true
+  min-grade:
+    description: "Lowest acceptable grade (A, B, C, D or F). The step fails if any domain is below it."
+    required: false
+    default: "B"
+  fail-on-error:
+    description: "Fail the step if a domain cannot be checked (true/false)."
+    required: false
+    default: "true"
+  api-url:
+    description: "Check endpoint. Leave the default unless you self-host."
+    required: false
+    default: "https://emetzor.com/api/v1/email-security-check"
+
+outputs:
+  results:
+    description: "JSON array of {domain, grade, score, problems, error}."
+  lowest-grade:
+    description: "Lowest grade across all checked domains."
+  failed:
+    description: "true if at least one domain is below min-grade or could not be checked."
+
+runs:
+  using: "node24"
+  main: "index.js"

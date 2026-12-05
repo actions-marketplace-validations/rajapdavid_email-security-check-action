@@ -1,0 +1,30 @@
+# Copy to .github/workflows/email-security.yml in your repository.
+name: Email security check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday 06:00 UTC
+  push:
+    paths:
+      - "dns/**"           # if you keep DNS zone files in the repo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check SPF, DKIM, DMARC, MTA-STS
+        id: mail
+        uses: rajapdavid/email-security-check-action@v1
+        with:
+          domains: |
+            example.com
+            example.org
+          min-grade: B
+
+      - name: Show lowest grade
+        if: always()
+        run: echo "Lowest grade: ${{ steps.mail.outputs.lowest-grade }}"

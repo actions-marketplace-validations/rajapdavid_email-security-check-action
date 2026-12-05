@@ -1,0 +1,11 @@
+{
+  "name": "email-security-check-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: grade domains A-F for SPF, DKIM, DMARC, MTA-STS.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "license": "MIT"
+}
